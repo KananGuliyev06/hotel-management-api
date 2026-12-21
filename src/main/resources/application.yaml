@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: RoomManangement
+  datasource:
+    username: postgres
+    password: 1111
+    url: jdbc:postgresql://localhost:5432/postgres
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yml
+server:
+  port: 8081

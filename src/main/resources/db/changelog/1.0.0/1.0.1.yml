@@ -1,0 +1,80 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-rooms-table
+      author: rinad
+      changes:
+        - createTable:
+            tableName: rooms
+            columns:
+              - column:
+                  name: room_id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: room_capacity
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: room_status
+                  type: VARCHAR(30)
+                  defaultValue: AVAILABLE
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: insert-mock-rooms
+      author: rinad
+      changes:
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 1 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 2 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 2 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 3 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 4 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 1 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 2 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 3 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 4 }
+              - column: { name: room_status, value: AVAILABLE }
+        - insert:
+            tableName: rooms
+            columns:
+              - column: { name: room_capacity, valueNumeric: 2 }
+              - column: { name: room_status, value: AVAILABLE }
